@@ -19,18 +19,19 @@
 - **Outcome**: Website now live at <https://www.bdosono.com/>. This README.md file is an alliterative update to the [2016 version](https://github.com/bdosono/bdosono.com/blob/master/README.md) I initially compiled a decade ago. 
 - **Overview**: This site has undergone multiple iterations since grad school. See the visual progression on my [Behance](https://www.behance.net/gallery/38857453/Personal-Website) profile or the [Internet Archive](https://web.archive.org/web/*/https://www.bdosono.com/). This latest revamp trades the minimal light layout for something more atmospheric, and below I document the design decisions and auditing rigor behind it to inspire others to polish their own web presence.
 ### Theme
-- **Celestial Eclipse**: The entire visual identity orbits a single metaphor: a total eclipse. My circular portrait sits inside a golden ring with a layered corona glow that gently pulses, like a ring of light around a dark disc. The near-black background (`#0a0b0c`) is the night sky; a faint radial glow with a cool purple undertone provides the atmosphere.
+- **Celestial Eclipse**: The entire visual identity orbits a single metaphor: a total eclipse. My circular portrait sits inside a golden ring with a layered corona glow that gently pulses, like a ring of light around a dark disc. The near-black background (Eclipse, `#0a0b0c`) is the night sky; a faint radial glow with a cool purple undertone provides the atmosphere.
 - **Lux Champagne**: One accent color carries the whole site: champagne gold. Paired with generous negative space, hairline underlines, and a display serif for the name, the effect is closer to a fashion editorial than a portfolio grid. Restraint is the luxury; every gold pixel has to earn its place.
-- **Adaptive Light**: Clicking the eclipse (my portrait) toggles a warm paper light mode (`#faf9f6`) with a deeper bronze gold. The preference persists across visits via `localStorage`, and the browser chrome follows along through a dynamic `theme-color` meta tag.
+- **Adaptive Light**: Clicking the eclipse (my portrait) toggles a warm paper light mode (Starlight, `#faf9f6`) with a deeper Meteor gold. The preference persists across visits via `localStorage`, and the browser chrome follows along through a dynamic `theme-color` meta tag.
 ### Environment
 - **Architecture**: I aimed for simplicity with a single self-contained `index.html`: CSS and JavaScript embedded, zero frameworks, zero dependencies. The whole page ships in one request.
 - **Collaboration**: This revamp was vibe coded with [Claude](https://claude.com/), iterating conversationally through typography auditions, contrast math, and easter egg engineering.
 - **Source Hygiene**: I kept a readable, commented `index.source.html` for future edits and deploy the minified `index.html` produced by [html-minifier-terser](https://github.com/terser/html-minifier-terser).
 ## Design
 ### Palette
-- **Token System**: Every color resolves to a CSS custom property with no hardcoded literals. Two tiers of gold per theme: `--accent` (text-safe: `#e3c27d` on dark, `#8a6420` on light) and `--gold` (a decorative RGB triplet powering all fifteen glow, ring, button, and meteor tints). A consolidation audit deleted three entire light-theme override blocks because the variables now handle theme switching automatically.
-- **Contrast Math**: A universal AA-compliant gold is mathematically impossible across both backgrounds (text on near-black needs luminance ≥ 0.19; text on warm paper needs ≤ 0.17), which is precisely why the palette pairs tokens per theme. Dark mode text measures AAA (7.1–16.7:1); light mode measures AA+ (5.1–6.3:1).
-- **Undertone**: The ambient glow blends gold with a documented purple undertone (`--glow-cool`): twilight in dark mode, lavender in light.
+- **Seven Colors**: The whole identity runs on seven named colors, and the two neutrals trade jobs between themes. **Eclipse** (`#0a0b0c`) is the night background and the day body text; **Starlight** (`#faf9f6`) is the day background and the night body text. **Corona** (`#e3c27d`) and **Meteor** (`#8a6420`) are the night and day golds, **Nebula** (`#9a9aa3`) and **Antumbra** (`#5f5f68`) are the night and day muted text, and **Twilight** (`#7864c8`) is the glow undertone shared by both.
+- **Token System**: Every color resolves to a CSS custom property with no hardcoded literals. `--accent` carries the text-safe gold per theme, while `--gold` (the same hue as an RGB triplet) powers every glow, ring, button, and meteor tint. Cards and tooltips rely on a hairline border instead of a tinted surface, and a consolidation audit deleted three entire light-theme override blocks because the variables now handle theme switching automatically.
+- **Contrast Math**: A universal AA-compliant gold is mathematically impossible across both backgrounds (text on near-black needs luminance ≥ 0.19; text on warm paper needs ≤ 0.17), which is precisely why gold and muted text are paired per theme. Dark mode text measures AAA (7.1–18.7:1); light mode measures AA or better (5.1–18.7:1).
+- **Undertone**: The ambient glow blends gold with a documented purple undertone (`--glow-cool`): Twilight in both modes.
 ### Typography
 - **Display**: [Rasa](https://fonts.google.com/specimen/Rasa) renders my name with a tall, graceful serif chosen after auditioning Fraunces, Cormorant Garamond, and a shortlist of luxury editorial faces.
 - **Body**: [Lato](http://www.latofonts.com/lato-free-fonts/) returns from the previous iteration of the site, keeping continuity with my long-standing brand.
@@ -47,7 +48,7 @@
 - **Konami Storm**: Entering ↑ ↑ ↓ ↓ ← → ← → B A unleashes a shower of 101 meteors over five and a half seconds. Some traditions are worth honoring. 😉
 ## Diligence
 ### Accessibility
-- **Contrast**: Every text/background pair was verified programmatically against WCAG 2.1 with no eyeballing. The light-mode gold was specifically darkened from its decorative shade to reach AA for small text.
+- **Contrast**: Every text/background pair was verified programmatically against WCAG 2.1 with no eyeballing. The light-mode gold (Meteor) is dark enough to reach AA for small text, so one shade serves both text and decoration.
 - **Semantics**: One `h1`, a semantic list for roles, a true `<button>` for the theme toggle with `aria-pressed`, visible focus styles throughout, and `aria-label`s announcing which links open in new tabs.
 - **Reduced Motion**: `prefers-reduced-motion` disables the cursor glow, magnetic links, glow pulse, shimmer, meteors, and wandering star entirely. Delight should be opt-out-able.
 ### Performance
